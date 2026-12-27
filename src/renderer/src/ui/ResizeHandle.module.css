@@ -1,6 +1,6 @@
 /* A hit area wider than the 1px border it sits on, straddling the boundary. The margins take
    back its width, so in a zero-width grid track (how the app places it) it takes up no room
-   and leaves the columns' own borders where they were. Above both neighbours and their sticky
+   and leaves the columns' own borders where they were. Above both neighbors and their sticky
    headers, so the half of it over the next column still catches the pointer. */
 .handle {
   position: relative;
