@@ -1,11 +1,13 @@
 .backdrop {
   position: fixed;
   inset: 0;
+  z-index: var(--z-overlay);
   background: var(--backdrop);
 }
 
 .popup {
   position: fixed;
+  z-index: var(--z-overlay);
   top: 50%;
   left: 50%;
   display: flex;

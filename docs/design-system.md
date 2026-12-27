@@ -1,6 +1,6 @@
 # Branches design system
 
-> Tokens live in `src/renderer/src/styles/tokens.css`, generated from the Branches design system artifact. Edit the design system, then regenerate the file.
+> The source of truth is `design/tokens.json`. `pnpm tokens` generates `src/renderer/src/styles/tokens.css` from it; never edit the CSS by hand. This file holds the guidelines.
 
 A color system for a Mac Git and GitHub client: one muted berry for identity, warm grays for everything else, and a red and a green that do double duty as destructive/success and as deleted/added lines in diffs.
 
@@ -120,7 +120,8 @@ A 4px scale with one half-step at 6px. The name is the multiple of 4: `space-3` 
 | `space-2`   | 8px   | Default padding inside controls and rows               |
 | `space-3`   | 12px  | Control side padding; list, column and panel edges     |
 | `space-4`   | 16px  | Section padding; gaps between groups                   |
-| `space-6`   | 24px  | Indent per tree level; roomy panels                    |
+| `space-5`   | 20px  | Indent per branch-tree level                           |
+| `space-6`   | 24px  | Roomy panels                                           |
 | `space-12`  | 48px  | Empty-state padding                                    |
 | `space-16`  | 64px  | Empty-state padding                                    |
 
@@ -159,3 +160,18 @@ Tailwind's scale, for now. One set for both themes.
 | `shadow-lg`               | Menus, select popups, popovers               |
 | `shadow-xl`               | Dialogs and sheets                           |
 | `shadow-2xl`              | Rare: a floating panel over the whole window |
+
+## Layering
+
+Every `z-index` comes from a `z-*` token; never write a bare number. Two groups, kept apart by `isolation: isolate` on `#root`: the app's own layers stack inside `#root`, and the floating layers, which Base UI portals to the end of `<body>`, always paint above the whole app.
+
+| Token             | Value | Use                                                          |
+| ----------------- | ----- | ------------------------------------------------------------ |
+| `z-sticky`        | 1     | Sticky column headers                                        |
+| `z-resize-handle` | 2     | Column resize handles, so their hit area works over a header |
+| `z-progress`      | 3     | The in-progress stripe over the top edge of the columns      |
+| `z-overlay`       | 100   | Dialogs (backdrop and popup), select popups, popovers, menus |
+| `z-tooltip`       | 200   | Tooltips, above everything                                   |
+
+- Dialogs and popups share `z-overlay` on purpose. A select opened from a dialog is portaled after the dialog, so it lands on top; a separate, lower popover layer would put it underneath.
+- A new layer gets its own token in `design/tokens.json`, slotted into this order, not a number in a module. A test fails on any `z-index` that isn't a `var(--z-…)`.

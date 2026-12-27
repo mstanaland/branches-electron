@@ -32,6 +32,14 @@ body {
   overflow: hidden;
 }
 
+/* The app's own stacking context. Every z-index inside it (sticky headers, resize handles, the
+   progress stripe) competes only with the rest of the app, and the dialogs, popups and tooltips
+   Base UI portals to the end of <body> always paint above all of it. See Layering in
+   docs/design-system.md. */
+#root {
+  isolation: isolate;
+}
+
 body {
   margin: 0;
   background: var(--bg-content);

@@ -1,5 +1,5 @@
-/* Branches design system — generated from the design system's tokens.json. Edit the design
-   system, not this file. Raw scales (gray, brand, red, green, amber, blue) are paint; components
+/* Generated from design/tokens.json by scripts/build-tokens.mjs. Do not edit: change the JSON
+   and run `pnpm tokens`. Raw scales (gray, brand, red, green, amber, blue) are paint; components
    use only the semantic tokens below them. */
 
 :root {
@@ -181,6 +181,12 @@
   --space-6: 24px;
   --space-12: 48px;
   --space-16: 64px;
+
+  --z-sticky: 1;
+  --z-resize-handle: 2;
+  --z-progress: 3;
+  --z-overlay: 100;
+  --z-tooltip: 200;
 }
 
 @media (prefers-color-scheme: dark) {
