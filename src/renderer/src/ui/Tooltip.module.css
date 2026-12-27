@@ -1,3 +1,7 @@
+.positioner {
+  z-index: var(--z-tooltip);
+}
+
 .popup {
   max-width: 260px;
   padding: var(--space-1) var(--space-2);

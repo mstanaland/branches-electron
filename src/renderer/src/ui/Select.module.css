@@ -49,7 +49,7 @@
 }
 
 .positioner {
-  z-index: 1;
+  z-index: var(--z-overlay);
   outline: none;
 }
 

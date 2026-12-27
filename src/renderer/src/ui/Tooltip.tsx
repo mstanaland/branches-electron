@@ -21,7 +21,7 @@ export function Tooltip({ content, children }: TooltipProps): React.JSX.Element 
     <BaseTooltip.Root>
       <BaseTooltip.Trigger render={children} />
       <BaseTooltip.Portal>
-        <BaseTooltip.Positioner sideOffset={6}>
+        <BaseTooltip.Positioner className={styles.positioner} sideOffset={6}>
           <BaseTooltip.Popup className={styles.popup}>{content}</BaseTooltip.Popup>
         </BaseTooltip.Positioner>
       </BaseTooltip.Portal>

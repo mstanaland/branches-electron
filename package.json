@@ -12,6 +12,8 @@
     "build:unpack": "pnpm build && electron-builder --dir",
     "build:mac": "pnpm build && electron-builder --mac",
     "icon": "sh scripts/export-icon.sh",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
     "typecheck": "pnpm typecheck:node && pnpm typecheck:web",
@@ -21,7 +23,7 @@
     "format:check": "oxfmt --check",
     "test": "vitest",
     "test:run": "vitest run",
-    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test:run",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm tokens:check && pnpm test:run",
     "postinstall": "install-electron && electron-builder install-app-deps"
   },
   "dependencies": {
