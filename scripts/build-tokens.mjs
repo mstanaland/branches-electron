@@ -22,12 +22,13 @@ if (themes.length !== 2 || dark !== 'dark') {
 }
 
 /**
- * `{gray-0}` → `var(--gray-0)`. Numbers lose trailing zeros (0.240 → 0.24), as oxfmt writes them.
+ * `{gray-0}` → `var(--gray-0)`. Numbers lose trailing zeros, units or not (0.240 → 0.24,
+ * 1.50rem → 1.5rem, 1.0px → 1px), as oxfmt writes them.
  */
 function css(value) {
   return String(value)
     .replace(/\{([A-Za-z0-9_.-]+)\}/g, 'var(--$1)')
-    .replace(/(\d+\.\d*?)0+\b/g, '$1')
+    .replace(/(\d+\.\d*?)0+(?!\d)/g, '$1')
     .replace(/(\d+)\.(?=\D|$)/g, '$1')
 }
 
